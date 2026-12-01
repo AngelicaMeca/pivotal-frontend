@@ -192,7 +192,8 @@ capa en el mismo spec.
 > DONDE SE BAJÓ CADA CAPA. Resumen: DEJEMOS LOS MAPAS INDIVIDUALES."
 > (mapas del INTA, registrado el 27-nov-2026, backlog 143)
 
-Para una capa cartográfica de otro organismo (hoy las seis del INTA):
+Para una capa cartográfica de otro organismo (hoy las siete del INTA y el Ordenamiento
+Territorial de Bosques Nativos del Ministerio de Ambiente de la Nación):
 
 - **Un mapa por capa.** No se superpone con otra capa de dato en el mismo visor, ni se propone
   leerla "encima" de otra.
@@ -206,9 +207,20 @@ Para una capa cartográfica de otro organismo (hoy las seis del INTA):
 Esto es más estricto que la sección 3 ("lo que quede debajo del mapa es lo que hay que saberle
 al dato"): para capas de terceros, lo que hay que saberle lo dice el organismo, no nosotros.
 
-Dónde: `specs/modelos/tablero-mapas-inta-*.yaml` (`notas_metodologicas: []`, `pie`,
-`cita_de_origen`); las notas `capas-inta-suelos` y `capas-inta-agua` salieron de
-`_comunes-capas-ign.yaml`.
+**La regla no es del INTA, es de las capas de terceros** (1-dic-2026). Se aplicó tal cual al
+ordenamiento de bosques nativos, que es del Ministerio de Ambiente: su página se había armado
+con la capa de desmonte del INTA prendida encima -el cruce que el propio JC describe en su
+Excel- y con una nota nuestra explicando las tres categorías, y las dos cosas salieron. El
+motivo que él da no es quién publica la capa, sino que no nos acusen de mezclarlas ni de
+interpretar un mapa ajeno. Si quiere el cruce, lo pide (backlog 144).
+
+**La cita se copia, no se redacta.** Siete de los ocho mapas la tienen `pendiente` y su pie
+publica solo la fuente y la descarga; la única completa es la del suelo, porque su ficha
+(dataset/135) la trae escrita. Copiar las otras es trabajo abierto.
+
+Dónde: `specs/modelos/tablero-mapas-inta-*.yaml` y `tablero-mapas-bosques.yaml`
+(`notas_metodologicas: []`, `pie`, `cita_de_origen`); las notas `capas-inta-suelos`,
+`capas-inta-agua` y `capas-bosques-nativos` salieron de `_comunes-capas-ign.yaml`.
 
 ---
 

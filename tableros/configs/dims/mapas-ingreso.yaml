@@ -156,14 +156,16 @@ titulos_leidos:
 
 advertencias_para_jc:
   - >
-    DE LAS TRECE TARJETAS QUE MANDASTE, HOY SEIS SON MAPA PROPIO Y TRES ABREN EL VISOR DEL
-    INDEC EMBEBIDO EN EL SITIO. Las seis del INTA se bajaron y se dibujan en nuestro visor
-    (cuatro en "Suelos y uso del suelo" y dos en "Cuencas y cursos de agua"), y los parajes
-    del IGN se dibujan en el mapa de Infraestructura, sobre las rutas. Lo que falta: "Suelo
-    Santiago del Estero" espera que definas su leyenda (81 unidades cartograficas), el
-    Ordenamiento Territorial de Bosques Nativos el INTA no lo publica en su servicio, y la
-    cobertura de bosque nativo de la CONAE salio de la portada porque su visor abre en el visor
-    general, que es lo que objetaste.
+    DE LAS TRECE TARJETAS QUE MANDASTE, HOY DOCE ESTAN ADENTRO DEL SITIO (al 1-dic-2026): ocho
+    son mapa propio en la portada de Mapas -las siete del INTA, cada una en su propia pagina
+    desde el 27-nov, y el Ordenamiento Territorial de Bosques Nativos-, una es capa del mapa de
+    Infraestructura (los parajes del IGN, sobre las rutas) y tres abren el visor del INDEC
+    embebido. Dos entraron el 30-nov: "Suelo Santiago del Estero", que esperaba que definieras
+    su leyenda y salio con las 81 unidades cartograficas del INTA (backlog 145), y el
+    ORDENAMIENTO DE BOSQUES NATIVOS, que el INTA no publica en su servicio y se bajo del
+    Ministerio de Ambiente de la Nacion (backlog 144). La unica que falta es la cobertura de
+    bosque nativo de la CONAE, que salio de la portada porque su visor abre en el visor general
+    -lo que objetaste- y que no esta en ningun servicio del que bajarla (backlog 140).
   - >
     LOS TRES MAPAS DEL INDEC ABREN CON EL PAIS ENTERO y con su aviso legal, y no es algo que
     podamos corregir desde aca: su portal no acepta que le pasemos la provincia en el link

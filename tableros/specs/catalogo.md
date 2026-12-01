@@ -347,14 +347,16 @@ lista es nueva: lo que cambia es cómo se presentan.
 
 | Título | Qué muestra | Estado |
 |---|---|---|
-| Infraestructura · **Red vial de Santiago del Estero** | Rutas nacionales, provinciales y caminos rurales, con el ferrocarril **solo operativo**, el tendido eléctrico de media tensión, ciudades y pueblos, y parajes. Cada categoría vial y cada nivel de tensión con su color; el ferrocarril solo se combina con las rutas nacionales y provinciales. Mapa más grande y zoom hasta 120 veces. | publicada · cambios del 27-nov **pendientes** de construir (backlog 142) |
-| Mapas · Aptitud de Tierras | La capa del INTA sola, con su leyenda original. Sin texto nuestro; al pie, fuente y descarga. | **pendiente** (backlog 143; cita y autoría por copiar de la ficha del INTA) |
-| Mapas · Zonificación del Uso del Suelo | Ídem. | **pendiente** (ídem) |
-| Mapas · Cobertura del suelo de la Republica Argentina. Año 2006-2007 (LCCS-FAO) | Ídem, con "Mostrar todo el país". | **pendiente** (ídem) |
-| Mapas · Areas ganaderas deforestadas durante 2008-2017 | Ídem, con "Mostrar todo el país". | **pendiente** (ídem) |
-| Mapas · Cuencas hídricas del noroeste Argentino | Ídem, con "Mostrar todo el país". | **pendiente** (ídem; JC confirma que también va separada) |
-| Mapas · Cursos de Agua Noroeste Argentino | Ídem, con "Mostrar todo el país". | **pendiente** (ídem) |
-| ~~Mapas · Suelos y uso del suelo~~ | Juntaba cuatro capas del INTA en un mismo mapa. | **registro (no publicada)** desde el 27-nov: la reemplazan las cuatro de arriba |
+| Infraestructura · **Red vial de Santiago del Estero** | Rutas nacionales, provinciales y caminos rurales, con el ferrocarril **solo operativo**, el tendido eléctrico de media tensión, ciudades y pueblos, y parajes. Cada categoría vial y cada nivel de tensión con su color; el ferrocarril solo se combina con las rutas nacionales y provinciales. Mapa más grande y zoom hasta 120 veces. | publicada · construida y verificada el 1-dic-2026 (backlog 142; (a) a (d) esperan a JC) |
+| Mapas · Aptitud de Tierras | La capa del INTA sola, con su leyenda original. Sin texto nuestro; al pie, fuente y descarga. | publicada (backlog 143); **la cita y la autoría quedan por copiar** de la ficha del INTA |
+| Mapas · Zonificación del Uso del Suelo | Ídem. | publicada (ídem) |
+| Mapas · **Suelo Santiago del Estero** | La carta de suelos de la provincia: 302 manchas en las **81 unidades cartográficas** del INTA, con sus códigos y sus colores. El cartel de cada mancha dice qué es esa unidad con cinco campos de la propia capa. | publicada el 1-dic-2026 (backlog 145); **única con la cita completa**: la trae su ficha. Si se agrupa la leyenda, lo decide JC |
+| Mapas · Cobertura del suelo de la Republica Argentina. Año 2006-2007 (LCCS-FAO) | Ídem, con "Mostrar todo el país". | publicada (ídem) |
+| Mapas · Areas ganaderas deforestadas durante 2008-2017 | Ídem, con "Mostrar todo el país". | publicada (ídem) |
+| Mapas · Cuencas hídricas del noroeste Argentino | Ídem, con "Mostrar todo el país". | publicada (ídem; JC confirma que también va separada) |
+| Mapas · Cursos de Agua Noroeste Argentino | Ídem, con "Mostrar todo el país". | publicada (ídem) |
+| Mapas · **Ordenamiento Territorial de Bosques Nativos (actualización 2015)** | Las tres categorías de conservación de la Ley 26.331 con los colores del organismo. **No es del INTA**: el INTA la tiene en su catálogo pero no la sirve, así que se bajó del Ministerio de Ambiente de la Nación. | publicada el 1-dic-2026 (backlog 144); se le aplicó la misma regla: perdió el desmonte que tenía encima y la nota nuestra |
+| ~~Mapas · Suelos y uso del suelo~~ | Juntaba cuatro capas del INTA en un mismo mapa. | **registro (no publicada)** desde el 27-nov: la reemplazan las cuatro de arriba (y el suelo, que iba a ser su quinta capa, salió en la suya) |
 | ~~Mapas · Cuencas y cursos de agua~~ | Juntaba dos capas del INTA en un mismo mapa. | **registro (no publicada)** desde el 27-nov: la reemplazan las dos de arriba |
 | ~~Mapas · tarjeta "Parajes por provincia"~~ | Llevaba al mapa de Infraestructura. | sale de la portada de Mapas: el mapa es el de la red vial y vive en Infraestructura |
 
