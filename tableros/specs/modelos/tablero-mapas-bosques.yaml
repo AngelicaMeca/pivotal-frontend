@@ -1,0 +1,95 @@
+# Mapas > Ordenamiento Territorial de Bosques Nativos (OTBN). UN MAPA POR CAPA, tal como la
+# publica el organismo.
+#
+# ES LA ULTIMA TARJETA DE LA HOJA "BAJAR y agregar" DEL EXCEL DE MAPAS DE JC que faltaba
+# publicar junto con el suelo, y la que el 30-nov-2026 volvio a pedir: el mapa rojo, amarillo y
+# verde. Con esta y con tablero-mapas-inta-suelo-sde.yaml quedan doce de sus trece adentro; la
+# unica afuera es la cobertura de bosque nativo 2020 de la CONAE (backlog 140 y 145).
+#
+# POR QUE ESTA PAGINA EXISTE, en la letra de JC (celda D214 de su Excel, debajo del link a la
+# ficha del INTA; es su nota para nosotros y por eso NO se publica textual):
+#
+#   "Iportancia de este mapa: Zona roja: NO se puede alterar el ecosistema (desmontar, etc.);
+#   Amarilla: Explotacion bajo determinadas condiciones. Verde: Libre disponibilidad"
+#
+# SE LE APLICA LA REGLA DEL 27-nov-2026 (backlog 143 y 144; doctrina-jc.md, seccion 12) AUNQUE
+# NO SEA UNA CAPA DEL INTA, porque el motivo que dio JC no es de quien la publica sino de que
+# no nos acusen de mezclar capas ni de interpretar un mapa ajeno. Dos cosas que esta pagina
+# tenia el 30-nov y ya no tiene:
+#  - LA SEGUNDA CAPA. Llevaba "Areas ganaderas deforestadas 2008-2017" del INTA, apagada, para
+#    prenderla ENCIMA del ordenamiento y leer donde se desmonto y en que categoria estaba, que
+#    es el cruce que JC describe en su nota. Salio: una capa por mapa, sin control de capas y
+#    sin nada que superponer. El desmonte se mira en su propio mapa
+#    (tablero-mapas-inta-areas-deforestadas.yaml). Si JC quiere el cruce, lo pide (backlog 144).
+#  - LA NOTA. Habia un texto nuestro explicando que se puede hacer en cada categoria y que el
+#    ordenamiento es la actualizacion de 2015. Salio entero (`capas-bosques-nativos` ya no
+#    existe en _comunes-capas-ign.yaml): "ELIMINEMOS CUALQUIER COMENTARIO DE INTERPRETACION,
+#    INCLUSO EL QUE MENCIONA A LA FALTA DE FECHAS DE REFERENCIA". Lo que hay que saberle al
+#    dato sigue escrito para nosotros en `advertencias_para_jc` de capas-ambiente.yaml y
+#    preguntado en el backlog 144.
+#
+# DE DONDE SALE LA CAPA, y por que no del INTA. JC mando la ficha del catalogo del INTA
+# (dataset/11), pero esa capa NO esta publicada en el WFS de ese nodo: de las 29 que sirve,
+# ninguna es esa, y por eso el 18-nov-2026 quedo como la unica de sus ocho tarjetas del INTA
+# que no se podia bajar. El dato es de la Direccion General de Bosques de la Provincia y quien
+# SI lo publica en un geoservicio es el MINISTERIO DE AMBIENTE DE LA NACION, que es la via que
+# habiamos ofrecido en el backlog 129. Se baja por su WFS, se commitea y el sitio publica una
+# copia: no le pide nada a su servidor al dibujar. Procedencia, comandos, licencia y mediciones
+# en configs/dims/capas-ambiente.yaml.
+#
+# LAS TRES CATEGORIAS Y SUS COLORES SON DEL ORGANISMO, no una paleta nuestra: se leen del SLD
+# que publica su propio GeoServer (rojo #f10000, amarillo #eff60b, verde #33a02c), igual que
+# las clases de las siete capas del INTA y las 18 del Mapa Nacional de Cultivos. Que el rojo, el
+# amarillo y el verde de JC coincidan con los de la fuente no es casualidad: son los colores
+# con que la Ley 26.331 se dibuja en todo el pais.
+
+id: tablero-mapas-bosques
+tipo: tablero
+familia: capas-ign
+estado: publicada
+seccion: mapas
+pagina: bosques-nativos
+
+# El titulo es el de la capa en el lugar de donde se bajo (ficha dataset/11 del catalogo del
+# INTA, leida de la captura de JC: configs/dims/mapas-ingreso.yaml -> titulos_leidos; el
+# GeoServer del Ministerio sirve la misma capa como `bosques:SE_2015_OTBN`).
+titulo: "Ordenamiento Territorial de Bosques Nativos (actualización 2015)"
+subtitulo: "Provincia de Santiago del Estero · capa del Ministerio de Ambiente de la Nación"
+titulo_pagina: "Ordenamiento Territorial de Bosques Nativos"
+breadcrumb: "Mapas - Ordenamiento Territorial de Bosques Nativos"
+
+# Sin banda de indicadores: la categoría de conservación es una categoría, no una magnitud.
+indicadores: []
+kpis_sin_variacion: true
+
+# Sin notas: JC, 27-nov-2026, "ELIMINEMOS CUALQUIER COMENTARIO DE INTERPRETACION".
+notas_metodologicas: []
+
+paneles:
+  alto: fluye
+  acciones_de_tablero:
+    - {id: exportar-pdf, etiqueta: "Generar PDF", icono: exportar-como-pdf, accion: exportar-pdf}
+  mapa-capas:
+    titulo: "Ministerio de Ambiente - Ordenamiento Territorial de Bosques Nativos - Sgo del Estero"
+    leyenda_titulo: "Referencias"
+    subtitulo: "Acerque con la rueda del mouse y arrastre para desplazarse · pase el mouse por un área para ver su categoría de conservación"
+    control_de_capas: false
+    capas:
+      - {id: ambiente-otbn-bosques-nativos, prendida: true}
+    pie:
+      fuente: "Fuente: Ministerio de Ambiente de la Nación, con dato de la Dirección General de Bosques de la Provincia de Santiago del Estero (2015) - Ordenamiento Territorial de Bosques Nativos (Ley 26.331)"
+      descarga: "Capa descargada del geoservicio del Ministerio de Ambiente de la Nación (geo.ambiente.gob.ar) el 30 de noviembre de 2026."
+    cita_de_origen:
+      estado: pendiente
+      donde_buscarla: "https://geo.ambiente.gob.ar/geoserver/bosques/wms?service=WMS&version=1.3.0&request=GetCapabilities"
+      servida_por: "WFS de geo.ambiente.gob.ar, bosques:SE_2015_OTBN"
+      autoria: null
+      texto_literal: null
+      motivo_pendiente: "El GeoServer del Ministerio no declara resumen ni atribucion de la capa, y en el repo no hay registrada ninguna cita de su geoportal. La ficha del catalogo del INTA (dataset/11) si trae una, pero la capa no se bajo de ahi."
+  orden:
+    # Sin "Mostrar todo el pais": el ordenamiento publicado es el de Santiago del Estero. La
+    # capa nacional existe (`bosques:otbn_nacional`) y es la union de 23 ordenamientos
+    # provinciales con criterios y anios distintos: queda ofrecida en el backlog 144.
+    - {id: mapa-capas, ancho: 12, zoom: true, visor: true, pais: false}
+
+filtros: []

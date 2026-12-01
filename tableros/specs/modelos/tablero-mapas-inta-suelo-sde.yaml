@@ -1,0 +1,73 @@
+# Mapas > Suelo Santiago del Estero (INTA). UN MAPA POR CAPA, tal como la publica el INTA.
+#
+# Spec nuevo del 1-dic-2026 (backlog 145). Es la SEPTIMA capa del INTA y la ultima de las ocho
+# tarjetas que JC marco en su Excel de mapas: la bajamos el 30-nov-2026, el mismo dia que el
+# ordenamiento de bosques nativos, y entra con la regla del 27-nov ya puesta, asi que nace como
+# pagina propia y no como una capa mas de "Suelos y uso del suelo" (esa pagina quedo
+# `no-publicada`). Vale para esta pagina todo lo que dice la cabecera de
+# tablero-mapas-inta-aptitud-tierras.yaml y la seccion 12 de doctrina-jc.md: una sola capa
+# siempre prendida y sin control, sin notas ni texto nuestro sobre el dato, la leyenda del INTA
+# y el pie con la descarga y la cita del lugar de donde se bajo.
+#
+# LO PROPIO DE ESTA CAPA: el INTA la clasifica por UNIDAD CARTOGRAFICA y son 81, con nombres que
+# son codigos ("MKtc-9", "AEtc-25"). Se publican las 81 con los colores de su SLD, sin agrupar:
+# agruparlas por capacidad de uso, drenaje o textura -que la capa tambien trae- seria inventarle
+# una leyenda nuestra (backlog 129, y preguntado otra vez en la 145). Dos cosas hacen que una
+# leyenda de 81 renglones se pueda leer, y ninguna es texto nuestro: la tarjeta de Referencias
+# se desliza sola (`[data-visor]` en pivotal.css.j2) y el CARTEL de cada mancha dice que es esa
+# unidad con CINCO CAMPOS DE LA PROPIA CAPA -tipo, subgrupo de suelo, posicion en el paisaje,
+# capacidad de uso e indice de productividad-, armados en `pipeline/capas_inta.py`. El cartel no
+# es interpretacion nuestra: es el dato del INTA, con sus erratas incluidas ("Vias de
+# escurrimeiento"), que es lo que manda el protocolo.
+
+id: tablero-mapas-inta-suelo-sde
+tipo: tablero
+familia: capas-ign
+estado: publicada
+seccion: mapas
+pagina: suelo-santiago-del-estero
+
+# El titulo es el de la capa en el lugar de donde se bajo, con su ortografia (ficha dataset/135
+# del catalogo del INTA, leida de la captura de JC: configs/dims/mapas-ingreso.yaml ->
+# titulos_leidos.suelo-santiago-del-estero).
+titulo: "Suelo Santiago del Estero"
+subtitulo: "Provincia de Santiago del Estero · capa del INTA"
+titulo_pagina: "Suelo Santiago del Estero"
+breadcrumb: "Mapas - Suelo Santiago del Estero"
+
+indicadores: []
+kpis_sin_variacion: true
+
+# Sin notas: JC, 27-nov-2026, "ELIMINEMOS CUALQUIER COMENTARIO DE INTERPRETACION".
+notas_metodologicas: []
+
+paneles:
+  alto: fluye
+  acciones_de_tablero:
+    - {id: exportar-pdf, etiqueta: "Generar PDF", icono: exportar-como-pdf, accion: exportar-pdf}
+  mapa-capas:
+    titulo: "INTA - Suelo Santiago del Estero - Sgo del Estero"
+    leyenda_titulo: "Referencias"
+    subtitulo: "Acerque con la rueda del mouse y arrastre para desplazarse · pase el mouse por un área para ver de qué unidad de suelo es"
+    control_de_capas: false
+    capas:
+      - {id: inta-suelo-sde, prendida: true}
+    pie:
+      fuente: "Fuente: INTA - Suelo Santiago del Estero"
+      descarga: "Capa descargada del catálogo de geoservicios del INTA (geo-nodo02.inta.gob.ar) el 30 de noviembre de 2026."
+    # LA CITA ESTA COMPLETA, y es la unica de las siete que lo esta: la ficha dataset/135 la
+    # trae escrita y quedo registrada el 17-nov-2026 al leer la captura de JC, con el sha256 de
+    # esa captura (configs/dims/mapas-ingreso.yaml -> titulos_leidos). Va COPIADA, no redactada:
+    # el punto final y la grafia "Angueira C. 2007." son los de la ficha.
+    cita_de_origen:
+      estado: completa
+      donde_buscarla: "https://geo-nodo02.inta.gob.ar/catalogue/#/dataset/135"
+      servida_por: "WFS de geo-nodo02.inta.gob.ar, geonode:suel_sgo"
+      autoria: null
+      texto_literal: "Mapa de suelos de Santiago del Estero, escala 1:500.000. Fuente: Angueira C. 2007."
+  orden:
+    # Sin "Mostrar todo el pais": el INTA publica esta capa solo para la provincia
+    # (configs/dims/capas-inta.yaml, todo_el_pais).
+    - {id: mapa-capas, ancho: 12, zoom: true, visor: true, pais: false}
+
+filtros: []

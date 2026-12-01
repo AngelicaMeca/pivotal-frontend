@@ -49,7 +49,7 @@
 # ----------------------------------------------------------------------------------------------
 
 version: 1
-actualizado: 2026-11-17
+actualizado: 2026-11-30
 
 # De dónde salió el inventario inicial (RF2): la planilla de JC. La hoja "VER" son las fuentes a
 # evaluar y la hoja "BAJAR y agregar" las aprobadas, que es la lectura que fija el ERS.
@@ -727,6 +727,16 @@ fuentes:
       tercera opción de JC, "si no se puede, eliminamos todo". Para publicarla hace falta que
       la CONAE publique la capa o un enlace que abra el visor en ella, o exportarla a mano del
       MapStore como él anotó, que es una decisión suya. Backlog 140.
+
+      VUELTO A MEDIR EL 30-NOV-2026, cuando Francisco pidió agregar los mapas que faltaban del
+      Excel de JC: las tres salidas siguen cerradas. El WFS de geoportal.conae.gov.ar responde
+      "Service WFS is disabled"; su WMS anuncia 141 nombres y todos son mosaicos SAOCOM; y el
+      listado de mapas de su MapStore sigue volviendo vacío (totalCount 0), así que no hay mapa
+      al que linkear ni mapa del que exportar. Se buscó además en el OTRO servidor de la CONAE,
+      geoservicios.conae.gov.ar, que no estaba mirado: tiene WMS y WFS abiertos con 1.263 capas
+      en nueve espacios de trabajo (FocosDeCalor, Cenizas, Landsat8, PROSATII, SACC, HAPN,
+      AlertaTemprana y los dos de GeoServicios) y ninguna es cobertura de bosque nativo. Es la
+      única de las trece del Excel de JC que sigue sin poder entrar al sitio.
     publicado_en: []
     publicado_como: ninguno
     # RF24.2: el visor del organismo se incrusta en el sitio, con el encuadre de
@@ -777,11 +787,16 @@ fuentes:
     url: https://geo-nodo02.inta.gob.ar/catalogue/#/dataset/135
     tipo_contenido: capa-descargable
     alcance: provincial
-    estado: aprobada
+    estado: publicada
     responsable: jc
-    fecha_estado: 2026-11-18
-    modo_acceso: catalogo-con-descarga
-    modo_visualizacion: {resuelto: visor-del-organismo, criterio: "Igual que inta-visor-cuencas-noa."}
+    fecha_estado: 2026-11-30
+    modo_acceso: ogc-wfs
+    modo_visualizacion:
+      resuelto: visor-propio
+      criterio: >
+        Bajada por el WFS del nodo02 del INTA el 30-nov-2026 y dibujada en nuestro mapa, con las
+        81 unidades cartográficas y los colores de su propio SLD (configs/dims/capas-inta.yaml).
+        JC, 18-nov-2026: "La idea era BAJAR LAS CAPAS Y PONER NUESTRO PROPIO VISOR".
     licencia:
       nombre: "A confirmar con el INTA"
       exige_cita: true
@@ -789,17 +804,17 @@ fuentes:
       redistribucion: a-confirmar
     indicaciones: [evaluar-modo-de-acceso, cruzar-con-limites-departamentales]
     observaciones: >
-      Se baja y se transforma bien (302 polígonos, 955 KB), pero su leyenda oficial son 81 unidades
-      cartográficas de suelo ("MKtc", "AEtc"): al costado del mapa ocuparían más que el mapa. La
-      capa trae además drenaje, textura, salinidad, sodicidad y capacidad de uso, cualquiera de los
-      cuales da una leyenda que se lee, pero clasificar por ahí sería inventarle una leyenda nuestra
-      a un mapa del INTA. Decide JC. Backlog 129.
-    publicado_en: []
-    publicado_como: ninguno
-    # Salio de la portada de Mapas el 18-nov-2026: JC no quiere links externos
-    # ("Nunca pusimos links externos a nada"). Vuelve cuando la capa este bajada y
-    # transformada como las otras dos del INTA. Que falta, en configs/dims/capas-inta.yaml.
-
+      Publicada el 1-dic-2026 EN SU PROPIA PÁGINA, como las otras seis del INTA (regla de JC
+      del 27-nov, backlog 143), con las 81 UNIDADES CARTOGRÁFICAS que declara el SLD del INTA
+      (302 polígonos, 996 KB). Lo que la había frenado no era técnico: era que una leyenda de 81
+      renglones al costado del mapa ocupa más que el mapa. Se resolvió sin tocarle la leyenda,
+      que es la de la fuente: la tarjeta de Referencias scrollea sola y el cartel de cada mancha
+      dice qué es esa unidad con cinco campos de la propia capa (tipo, subgrupo de suelo,
+      posición en el paisaje, capacidad de uso e índice de productividad). Agruparla en menos
+      clases -por capacidad de uso, drenaje o textura, que la capa también trae- sería
+      inventarle una leyenda nuestra: lo decide JC, backlog 145.
+    publicado_en: [specs/modelos/tablero-mapas-inta-suelo-sde.yaml]
+    publicado_como: capa
   - id: inta-zonificacion-uso-suelo
     nombre: "Zonificación del Uso del Suelo"
     organismo: "INTA"
@@ -848,15 +863,64 @@ fuentes:
     # pone de ejemplo del requisito. Se publica en la tarjeta: sin ella el semáforo no se entiende.
     observaciones: >
       Está en el catálogo del INTA (ficha dataset/11) pero su capa NO está publicada en el WFS del
-      nodo: de las 29 que sirve, ninguna es ésta, así que no hay de dónde bajarla. El Ordenamiento
-      Territorial de Bosques Nativos de la provincia lo publican también el gobierno provincial y el
-      Ministerio de Ambiente de la Nación: si JC quiere ese mapa, hay que ir por esa fuente y no por
-      el INTA. Backlog 129.
+      nodo: de las 29 que sirve, ninguna es ésta, así que no hay de dónde bajarla POR ACÁ. El mapa
+      SÍ está publicado en el sitio desde el 30-nov-2026, bajado de la otra fuente que habíamos
+      ofrecido en el backlog 129: el geoservicio del Ministerio de Ambiente de la Nación, que es la
+      entrada `ambiente-otbn-sde-2015` de este catálogo. Esta entrada se queda como registro de la
+      vía que JC mandó y que no sirvió, y por eso su estado no cambia: lo que no se puede sigue
+      siendo bajar esta capa DEL INTA.
     publicado_en: []
     publicado_como: ninguno
-    # Salio de la portada de Mapas el 18-nov-2026: JC no quiere links externos
-    # ("Nunca pusimos links externos a nada"). Vuelve cuando la capa este bajada y
-    # transformada como las otras dos del INTA. Que falta, en configs/dims/capas-inta.yaml.
+    # Salio de la portada de Mapas el 18-nov-2026 porque era un link externo ("Nunca pusimos
+    # links externos a nada"). El 30-nov-2026 la tarjeta VOLVIO, y ahora a nuestro visor: la
+    # capa se bajo del Ministerio de Ambiente (ver `ambiente-otbn-sde-2015`) y la pagina es
+    # specs/modelos/tablero-mapas-bosques.yaml.
+
+  # LA FUENTE QUE SÍ PUBLICA LA CAPA DEL OTBN, y por la que el mapa rojo/amarillo/verde de JC
+  # está adentro del sitio desde el 30-nov-2026. Entró al catálogo como alta del RF1 y no venía
+  # en la planilla de JC: él mandó la ficha del INTA (`inta-otbn-2015`), y cuando se comprobó
+  # que esa capa no está en el WFS del nodo quedó ofrecida en el backlog 129 la vía provincial o
+  # nacional. El 30-nov-2026 JC volvió a pedir el mapa, así que se fue a buscar por ahí: su
+  # GeoServer sirve una capa OTBN por provincia (`bosques:SE_2015_OTBN` es la de Santiago) y
+  # además la nacional, y se baja por WFS en GeoJSON sin registro ni clave.
+  - id: ambiente-otbn-sde-2015
+    nombre: "Ordenamiento Territorial de Bosques Nativos de Santiago del Estero (actualización 2015)"
+    organismo: "Ministerio de Ambiente de la Nación, con dato de la Dirección General de Bosques de la Provincia de Santiago del Estero"
+    url: https://geo.ambiente.gob.ar/geoserver/bosques/wfs
+    tipo_contenido: capa-descargable
+    alcance: provincial
+    estado: publicada
+    responsable: jc
+    fecha_estado: 2026-11-30
+    modo_acceso: ogc-wfs
+    modo_visualizacion:
+      resuelto: visor-propio
+      criterio: >
+        Bajada por el WFS del Ministerio de Ambiente y dibujada en nuestro mapa, con las tres
+        categorías de conservación y los colores de su propio SLD
+        (configs/dims/capas-ambiente.yaml). JC, 18-nov-2026: "La idea era BAJAR LAS CAPAS Y
+        PONER NUESTRO PROPIO VISOR".
+    licencia:
+      nombre: "A confirmar con el Ministerio de Ambiente"
+      exige_cita: true
+      atribucion: "Fuente: Ministerio de Ambiente de la Nación, con dato de la Dirección General de Bosques de la Provincia de Santiago del Estero (2015) - Ordenamiento Territorial de Bosques Nativos (Ley 26.331)"
+      redistribucion: a-confirmar
+    indicaciones: [evaluar-modo-de-acceso, cruzar-con-limites-departamentales]
+    observaciones: >
+      Es el OTBN de la Ley 26.331 con sus tres categorías de conservación: la I (roja) no puede
+      desmontarse ni transformarse, la II (amarilla) admite aprovechamiento sostenible pero
+      tampoco desmonte y la III (verde) puede transformarse con autorización de la provincia.
+      Dos cosas que hay que saberle: es la ACTUALIZACIÓN DE 2015 y la ley manda revisar el
+      ordenamiento cada cinco años, así que sirve para leer el ordenamiento del territorio y no
+      para resolver un trámite sobre una parcela; y el dato cubre 7.722.093 hectáreas, o sea el
+      bosque nativo ordenado y no la provincia entera, así que el mapa deja sin pintar lo que el
+      OTBN no clasifica. La licencia queda a confirmar, igual que las del INTA: el Ministerio
+      publica la capa en un servicio abierto y sin registro, pero no declara licencia por
+      dataset. El 1-dic-2026 su página pasó a tener UNA SOLA CAPA, sin el desmonte del INTA
+      encima y sin nota nuestra, por la regla de JC del 27-nov (backlog 143 y 144). Backlog 129
+      y 144.
+    publicado_en: [specs/modelos/tablero-mapas-bosques.yaml]
+    publicado_como: capa
 
   - id: indec-poblacion-total
     nombre: "Población total por departamento"

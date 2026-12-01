@@ -1,0 +1,209 @@
+# Procedencia de configs/dims/capas-ambiente/ (el mapa de bosques nativos que pidio JC).
+#
+# PEDIDO DE JC (30-nov-2026, por Francisco): faltaba cargar "unos mapas de zonificacion, son
+# mapas de color rojo, verde y amarillo que muestran la deforestacion y donde" se puede y donde
+# no. Es el Ordenamiento Territorial de Bosques Nativos (OTBN), y el que lo describe asi es el
+# propio JC en la celda D214 de su Excel de mapas ("0000000000 Base datos mapas.xlsx", hoja
+# "BAJAR y agregar"), justo debajo del link a la ficha del INTA:
+#
+#   "Iportancia de este mapa: Zona roja: NO se puede alterar el ecosistema (desmontar, etc.);
+#   Amarilla: Explotacion bajo determinadas condiciones. Verde: Libre disponibilidad"
+#
+# Era la ultima de sus TRECE tarjetas de esa hoja que faltaba publicar, junto con dos que
+# siguen afuera por motivos propios (Suelo Santiago del Estero espera que JC elija su leyenda,
+# backlog 129; la cobertura de bosque nativo de la CONAE no esta en ningun servicio del que
+# bajarla, backlog 140).
+#
+# POR QUE NO SALE DEL INTA. El link que mando JC es la ficha dataset/11 del catalogo del
+# geo-nodo02 del INTA, y esa capa NO esta publicada en el WFS de ese nodo: de las 29 que sirve,
+# ninguna es esta (medido el 18-nov-2026, ver la tabla de configs/dims/capas-inta.yaml). Por eso
+# fue la unica de sus ocho tarjetas del INTA que no se pudo bajar, y por eso se habia ofrecido en
+# el backlog 129 ir por la otra fuente: "El OTBN de Santiago del Estero lo publican tambien la
+# provincia y el Ministerio de Ambiente de la Nacion; si JC quiere ese mapa, hay que ir por esa
+# fuente y no por el INTA". JC pidio el mapa, asi que se fue por ahi.
+#
+# QUE SE ENCONTRO, MEDIDO EL 30-NOV-2026. El GeoServer del Ministerio de Ambiente de la Nacion
+# sirve una capa de OTBN POR PROVINCIA (23 capas `XX_AAAA_OTBN`) mas la nacional
+# (`bosques:otbn_nacional`), todas por WFS, en GeoJSON, sin registro ni clave. La de Santiago
+# del Estero es `bosques:SE_2015_OTBN` y es justo la "actualizacion 2015" que nombra la ficha
+# del INTA: el dato es el mismo, lo elaboro la Direccion General de Bosques de la Provincia, y
+# lo que cambia es QUIEN lo publica en un servicio.
+#
+# Igual que las capas del IGN, del tendido y del INTA, esto NO es un dato de JC y no pasa por
+# raw/: se baja de la fuente oficial y se commitea el resultado. El sitio publica una copia y no
+# le pide nada al servidor del Ministerio en ningun momento.
+#
+# LO QUE NO SE PUBLICO, y es una decision a la vista: la capa NACIONAL del OTBN
+# (`bosques:otbn_nacional`) existe y se podria publicar como la version de "Mostrar todo el
+# pais" de esta capa, igual que se hizo con las cuatro del INTA. No se hizo porque JC pidio EL
+# MAPA DE LA PROVINCIA y el ordenamiento es una norma provincial: el mapa nacional es la union
+# de 23 ordenamientos con criterios y anios distintos, y eso necesita su propia explicacion al
+# pie antes de ponerlo en pantalla. Queda ofrecido en el backlog 144.
+
+carpeta: capas-ambiente
+
+fuente:
+  organismo: Ministerio de Ambiente de la Nación (dato de la Dirección General de Bosques de la Provincia de Santiago del Estero)
+  descargado: 2026-11-30
+  proyeccion_declarada: EPSG:4326
+  base: https://geo.ambiente.gob.ar
+  servicio: WFS 2.0.0 de https://geo.ambiente.gob.ar/geoserver/wfs
+  estilo: GetStyles (SLD 1.0.0) de https://geo.ambiente.gob.ar/geoserver/bosques/wms
+  catalogo_del_inta: https://geo-nodo02.inta.gob.ar/catalogue/#/dataset/11
+  comando: >
+    curl -o SE_2015_OTBN.json "https://geo.ambiente.gob.ar/geoserver/wfs?service=WFS
+    &version=2.0.0&request=GetFeature&typeNames=bosques:SE_2015_OTBN
+    &outputFormat=application/json&srsName=EPSG:4326"
+  comando_estilo: >
+    curl -o SE_2015_OTBN.sld "https://geo.ambiente.gob.ar/geoserver/bosques/wms?service=WMS
+    &version=1.1.1&request=GetStyles&layers=bosques:SE_2015_OTBN"
+
+descargas_crudas:
+  # archivo: [capa, bytes]
+  #
+  # Sin sha256 del GeoJSON por el mismo motivo que las capas del IGN y del INTA: GeoServer le
+  # estampa a cada respuesta su propio `"timeStamp"`, asi que volver a bajar el mismo archivo
+  # da el mismo tamanio y otro hash. Los bytes si se reproducen. El SLD no lleva timestamp y su
+  # huella se anota, que es lo que importa: de ahi salen los colores.
+  SE_2015_OTBN.json: [bosques:SE_2015_OTBN, 464456714]
+  SE_2015_OTBN.sld:
+    capa: bosques:SE_2015_OTBN
+    bytes: 2914
+    sha256: e7c6bf9e47c6458ecf0a15d5dbe8a981f78d9fe6d2d0ce892826adfa0fe74200
+
+licencia:
+  # El GeoServer del Ministerio sirve la capa abierta, sin registro ni clave, y su geoportal no
+  # declara una licencia por dataset. Es la misma situacion que las capas del INTA: se cita al
+  # organismo en cada cuadro, como pide el protocolo, y queda pedida la confirmacion por
+  # escrito (backlog 144).
+  nombre: a-confirmar
+  exige_cita: true
+  permite_redistribuir: a-confirmar
+  atribucion: "Fuente: Ministerio de Ambiente de la Nación, con dato de la Dirección General de Bosques de la Provincia de Santiago del Estero (2015) - Ordenamiento Territorial de Bosques Nativos (Ley 26.331)"
+
+transformacion:
+  script: pipeline/capas_ambiente.py
+  uso: >
+    .venv/Scripts/python -m pipeline.capas_ambiente <carpeta de descargas>
+    configs/dims/capas-ambiente
+  leyenda: >
+    Las tres categorias y sus colores salen del SLD que publica el GeoServer del Ministerio, no
+    de una paleta nuestra: Categoria I #f10000 (rojo), Categoria II #eff60b (amarillo) y
+    Categoria III #33a02c (verde). Es el mismo criterio que las seis capas del INTA y las 18
+    clases del Mapa Nacional de Cultivos. Un poligono con un valor de `cat_cons` que el SLD no
+    declare CORTA la corrida. Los rotulos son los nombres de las reglas de su estilo, literales
+    ("Categoria I: Alto valor de conservacion").
+  ojo_con_el_sld: >
+    El `UserStyle` de ese SLD se llama `BA_2016_OTBN`, que es el nombre del estilo de la capa de
+    BUENOS AIRES: el Ministerio usa UN estilo para las 23 capas provinciales de OTBN, porque las
+    tres categorias son las de la ley nacional y son las mismas en todo el pais. No es que se
+    bajo el estilo equivocado; se verifico que sus tres reglas filtran por `cat_cons` con los
+    literales I, II y III, que son los valores que trae esta capa.
+  clasificacion: >
+    Por el campo `cat_cons` (I, II, III). La clase que se PUBLICA es el nombre de la regla del
+    SLD y no el numero romano, por lo mismo que la cobertura del suelo publica el nombre y no el
+    codigo `NIVEL3`: un cartel que dijera "II" no le sirve a nadie. La capa trae ademas el campo
+    `clase`, con dos valores ("Bosque Nativo" 12.091 poligonos y "Bosque a restaurar" 11.256),
+    que NO se publica: no es la zonificacion y el SLD del organismo no dibuja por ahi.
+  recorte: >
+    NO se recorta. Es la capa de UNA provincia: se verifico vertice por vertice que los 16,4
+    millones caen adentro de la caja provincial (la capa mide de -65,17475 a -61,71214 de
+    longitud y de -30,46867 a -25,64908 de latitud, y la caja declarada va de -65,3 a -61,5 y de
+    -30,6 a -25,5). El script corta si alguno se sale, igual que con las capas del nodo02 del
+    INTA.
+  un_rasgo_por_categoria: >
+    La capa trae 23.347 rasgos repartidos en 654.245 partes y se publica como TRES rasgos, uno
+    por categoria, con todas sus partes adentro. No es solo ahorro de bytes (son 23.344
+    envoltorios de rasgo menos): el cliente dibuja un rasgo en UN trazo, asi que el mapa pasa de
+    23.347 llamadas de dibujo a tres. El cartel no pierde nada, porque lo que dice es la
+    categoria. Es el mismo criterio con el que se publican las areas deforestadas (un rasgo) y
+    la cobertura del suelo nacional (un rasgo por clase).
+  simplificacion: >
+    Douglas-Peucker con tolerancia 0,002 grados (~222 m), la misma con la que se publica la
+    cobertura del suelo del INTA, y SIN corte de area minima. Saca el 99% de los vertices:
+    quedan 215.144 de 16.448.924 en 26.495 partes, y el archivo pesa 4.802.330 bytes.
+    Medido el 30-nov-2026, capa por capa (partes / vertices / KB del archivo escrito):
+      -  55 m, sin corte: 34.513 / 454.195 / 9.807 KB
+      - 111 m, sin corte: 29.196 / 302.738 / 6.564 KB
+      - 222 m, sin corte: 26.495 / 215.144 / 4.690 KB   <- la que se publica
+      - 222 m, corte 1 ha: 14.281 / 166.281 / 3.603 KB
+      - 222 m, corte 5 ha: 12.466 / 158.819 / 3.437 KB
+      - 444 m, sin corte: 23.399 / 152.494 / 3.342 KB
+      - 444 m, corte 1 ha: 11.540 / 105.057 / 2.287 KB
+      - 666 m, corte 1 ha:  9.175 /  75.927 / 1.657 KB
+    A 222 m el error de borde es medio pixel con la provincia en 716 px de alto (unos 400 m por
+    pixel), que es el encuadre con que abre la pagina. Mas grueso que eso se empieza a ver en un
+    tapiz: los poligonos se simplifican de a uno, asi que el borde que comparten dos categorias
+    se separa hasta la tolerancia y a 444 m eso es una hilacha de un pixel entre el amarillo y
+    el verde. Por eso 222 m y no 444, aunque 444 pese 1,4 MB menos.
+  por_que_no_hay_corte_de_area: >
+    El corte de area minima es lo que mas ahorra -de 4.690 a 3.603 KB con 1 ha- y NO se aplica.
+    En las areas deforestadas del INTA si se aplica, porque ahi un parche chico es un pedazo mas
+    de un fenomeno continuo y el que se descarta lo tapa el vecino. Aca cada poligono es UNA
+    ZONA CON UN REGIMEN LEGAL: el corte de 1 ha se llevaria 11.073 de los 23.347 poligonos (el
+    47%, aunque sean el 0,02% de las hectareas), y un mapa al que le falta una zona roja chica
+    no dice "casi lo mismo", dice otra cosa. Lo que se paga es peso, y la capa se declara
+    `grande` para que se baje recien cuando el visitante abre la pagina del mapa.
+  determinista: "Corrido dos veces sobre la misma descarga: archivos identicos byte a byte."
+
+salidas:
+  otbn-bosques-nativos-2015.geojson: >
+    3 rasgos (uno por categoria) con 26.495 partes y 5.395 huecos, 215.144 vertices de
+    16.448.924, las 3 clases del SLD, 4.802.330 bytes. Partes por categoria: I 313, II 10.433,
+    III 15.749.
+
+# Lo que el dato dice, medido sobre la descarga del 30-nov-2026. Sirve para la nota de la
+# pagina y para contestarle a JC sin tener que volver a abrir el archivo.
+lo_que_dice_el_dato:
+  superficie_ordenada_ha: 7722093.1
+  poligonos: 23347
+  por_categoria:
+    I: {poligonos: 360, hectareas: 982765, porcentaje_de_la_superficie_ordenada: 12.7}
+    II: {poligonos: 15441, hectareas: 6285744, porcentaje_de_la_superficie_ordenada: 81.4}
+    III: {poligonos: 7546, hectareas: 453584, porcentaje_de_la_superficie_ordenada: 5.9}
+  poligono_mas_grande_ha: 857737
+  poligono_mediano_ha: 1.56
+
+advertencias_para_jc:
+  - >
+    ES LA ACTUALIZACION DE 2015 y la Ley 26.331 manda revisar el ordenamiento cada cinco anios:
+    el mapa sirve para leer como esta ordenado el territorio, NO para resolver un tramite sobre
+    una parcela. Si la provincia tiene una actualizacion posterior, hay que ir a buscarla a la
+    Direccion General de Bosques: el Ministerio publica hoy la de 2015.
+  - >
+    EL MAPA NO CUBRE TODA LA PROVINCIA y eso no es un hueco nuestro: el OTBN ordena el BOSQUE
+    NATIVO, y son 7.722.093 hectareas, o sea algo mas de la mitad de la superficie provincial.
+    Lo que el ordenamiento no clasifica queda sin pintar, como pasa con el 4% sin cuenca en el
+    mapa de cuencas.
+  - >
+    LA CATEGORIA II ES EL 81,4% DE LA SUPERFICIE ORDENADA (6.285.744 ha), la I el 12,7%
+    (982.765 ha) y la III el 5,9% (453.584 ha). O sea que el mapa se ve casi todo amarillo: eso
+    es lo que dice el dato de la provincia, no un problema de dibujo.
+  - >
+    EL CAMPO `area_ha` DE LA FUENTE NO SE PUBLICA EN EL CARTEL. Trae la superficie de cada
+    poligono, pero la capa se publica agrupada en tres rasgos (uno por categoria) y ahi las
+    hectareas de cada poligono ya no existen por separado, igual que en las areas deforestadas
+    del INTA. Las hectareas POR CATEGORIA estan arriba, en `lo_que_dice_el_dato`, y se pueden
+    poner en una tabla al pie del mapa si JC la quiere: decimelo y la armamos.
+  - >
+    EL ESTILO QUE PUBLICA EL MINISTERIO SE LLAMA `BA_2016_OTBN` (el de Buenos Aires): usa un
+    solo estilo para las 23 capas provinciales, porque las tres categorias son las de la ley
+    nacional. Los colores son los suyos, no nuestros, y coinciden con los que describio JC.
+  - >
+    LA CAPA NACIONAL EXISTE (`bosques:otbn_nacional`) y no se publico: el mapa nacional es la
+    union de 23 ordenamientos provinciales con criterios y anios distintos, y necesita su propia
+    explicacion al pie. Queda ofrecida (backlog 144).
+
+publicacion:
+  carpeta_publica: geo/capas
+  capas:
+    ambiente-otbn-bosques-nativos:
+      archivo: otbn-bosques-nativos-2015.geojson
+      etiqueta: "Ordenamiento de bosques nativos (OTBN 2015)"
+      geometria: poligonos
+      tooltip: "{clase}"
+      clases_al_prender: true
+      # 4,6 MB: se baja recien cuando se abre la pagina del mapa (es la capa que arranca
+      # prendida ahi) y nunca en el resto del sitio.
+      grande: true
+      fuente: "Ministerio de Ambiente de la Nación, con dato de la Dirección General de Bosques de la Provincia de Santiago del Estero (2015) - Ordenamiento Territorial de Bosques Nativos"

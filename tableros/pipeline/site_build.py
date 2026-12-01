@@ -9778,10 +9778,14 @@ def construir_tablero_apicola(ctx, spec):
 DIR_CAPAS_IGN = os.path.join(DIR_CONFIGS, "dims", "capas-ign")
 # Los catalogos de capas de contexto, en orden. Cada uno declara su `carpeta` (bajo
 # configs/dims/) y su `publicacion.capas`; los rotulos del control y de las citas salen del
-# PRIMERO, que es el que los define para todos. Son dos porque son dos organismos con dos
-# procedencias distintas: las capas del IGN (red vial, ferrocarril, amenazas) y el tendido
-# electrico del CFEE - Secretaria de Energia, que JC pidio el 15-nov-2026 junto a las viales.
-CATALOGOS_DE_CAPAS = ("capas-ign.yaml", "capas-energia.yaml", "capas-inta.yaml")
+# PRIMERO, que es el que los define para todos. Son CUATRO porque son cuatro organismos con
+# cuatro procedencias distintas: las capas del IGN (red vial, ferrocarril, parajes), el tendido
+# electrico del CFEE - Secretaria de Energia (que JC pidio el 15-nov-2026 junto a las viales),
+# las seis capas tematicas del INTA (18-nov-2026) y el Ordenamiento Territorial de Bosques
+# Nativos del Ministerio de Ambiente de la Nacion (30-nov-2026), que es el unico mapa de la
+# lista de JC que el INTA tiene en su catalogo y NO publica en su servicio.
+CATALOGOS_DE_CAPAS = ("capas-ign.yaml", "capas-energia.yaml", "capas-inta.yaml",
+                      "capas-ambiente.yaml")
 
 # Las geometrias que `capas.js` sabe dibujar sobre un `geo`. `poligonos` entro el 18-nov-2026
 # con los mapas del INTA, que son de AREA: lo que dicen es el relleno de cada poligono (de que
@@ -12532,6 +12536,13 @@ TABLEROS = {
     "tablero-mapas-inta-areas-deforestadas": construir_tablero_red_vial,
     "tablero-mapas-inta-cuencas-hidricas": construir_tablero_red_vial,
     "tablero-mapas-inta-cursos-de-agua": construir_tablero_red_vial,
+    # La septima capa del INTA, el suelo de Santiago del Estero (30-nov-2026): entro con la
+    # regla ya puesta, asi que nace como pagina propia y no como una capa mas de Suelos.
+    "tablero-mapas-inta-suelo-sde": construir_tablero_red_vial,
+    # Mapas > Bosques nativos: el OTBN del Ministerio de Ambiente (el mapa rojo/amarillo/verde
+    # que JC pidio el 30-nov-2026). No es del INTA, pero se publica con la misma regla: una
+    # sola capa, la del organismo, sin nada nuestro encima.
+    "tablero-mapas-bosques": construir_tablero_red_vial,
     # AgroClima (maqueta "0000000000 Maqueta Clima 1.xlsx", 14-oct-2026)
     "tablero-agroclima": construir_tablero_agroclima,
     # Mapas · portada del area (JC, 15-nov-2026, punto 3.b)

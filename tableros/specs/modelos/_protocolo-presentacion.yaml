@@ -1401,6 +1401,262 @@ colores:
           color: "#00aa00"
         - {cuando: {}, rotulo: "", color: "#b9a79c"}
 
+    # Suelo de Santiago del Estero (INTA, Angueira C. 2007). Son 81 UNIDADES CARTOGRAFICAS y
+    # las 81 estan en el mapa, cada una con el color que le da el SLD del INTA: es la leyenda
+    # mas larga del sitio y es la que publica la fuente. Dos cosas que la hacen leible sin
+    # tocarla: la tarjeta "Referencias" scrollea sola (ya lo hacia para el visor) y el CARTEL de
+    # cada mancha dice que es esa unidad -tipo, subgrupo de suelo, posicion en el paisaje,
+    # capacidad de uso e indice de productividad- con los campos que trae la propia capa.
+    # Agruparla en menos clases es decision de JC (backlog 145).
+    # Tres colores del INTA se repiten en dos unidades distintas (78 colores para 81 unidades):
+    # es asi en su SLD y no se corrige.
+    inta-suelo-sde:
+      estilos:
+        - cuando: {clase: ["AEmo-6"]}
+          rotulo: "AEmo-6"
+          color: "#730081"
+        - cuando: {clase: ["AEtc-25"]}
+          rotulo: "AEtc-25"
+          color: "#a600bc"
+        - cuando: {clase: ["AEtc-27"]}
+          rotulo: "AEtc-27"
+          color: "#c600db"
+        - cuando: {clase: ["AEtc-28"]}
+          rotulo: "AEtc-28"
+          color: "#fb00fd"
+        - cuando: {clase: ["AEtc-34"]}
+          rotulo: "AEtc-34"
+          color: "#f4abfd"
+        - cuando: {clase: ["AEtc-36"]}
+          rotulo: "AEtc-36"
+          color: "#ea33a7"
+        - cuando: {clase: ["AEtc-39"]}
+          rotulo: "AEtc-39"
+          color: "#e95cba"
+        - cuando: {clase: ["AEtc-7"]}
+          rotulo: "AEtc-7"
+          color: "#abfcfd"
+        - cuando: {clase: ["ANve-1"]}
+          rotulo: "ANve-1"
+          color: "#aea5fe"
+        - cuando: {clase: ["AR-4"]}
+          rotulo: "AR-4"
+          color: "#c7c2ff"
+        - cuando: {clase: ["ASud-3"]}
+          rotulo: "ASud-3"
+          color: "#c1c1c1"
+        - cuando: {clase: ["ASve-2"]}
+          rotulo: "ASve-2"
+          color: "#a09dd2"
+        - cuando: {clase: ["Co1"]}
+          rotulo: "Co1"
+          color: "#0084fe"
+        - cuando: {clase: ["Co3"]}
+          rotulo: "Co3"
+          color: "#03fcff"
+        - cuando: {clase: ["CoRD"]}
+          rotulo: "CoRD"
+          color: "#01d1db"
+        - cuando: {clase: ["DGut-1"]}
+          rotulo: "DGut-1"
+          color: "#fecbd0"
+        - cuando: {clase: ["DGut-4"]}
+          rotulo: "DGut-4"
+          color: "#ff9b9b"
+        - cuando: {clase: ["DKah-2"]}
+          rotulo: "DKah-2"
+          color: "#fec6af"
+        - cuando: {clase: ["EItc-11"]}
+          rotulo: "EItc-11"
+          color: "#ff763b"
+        - cuando: {clase: ["EKmo-1"]}
+          rotulo: "EKmo-1"
+          color: "#fca74a"
+        - cuando: {clase: ["EKmo-3"]}
+          rotulo: "EKmo-3"
+          color: "#ff8353"
+        - cuando: {clase: ["EKtc-12"]}
+          rotulo: "EKtc-12"
+          color: "#e0e040"
+        - cuando: {clase: ["EKtc-13"]}
+          rotulo: "EKtc-13"
+          color: "#fdaf4b"
+        - cuando: {clase: ["EKtc-18"]}
+          rotulo: "EKtc-18"
+          color: "#fefb00"
+        - cuando: {clase: ["EPli-14"]}
+          rotulo: "EPli-14"
+          color: "#ffc94c"
+        - cuando: {clase: ["EPli-25"]}
+          rotulo: "EPli-25"
+          color: "#fe0000"
+        - cuando: {clase: ["EPli-5"]}
+          rotulo: "EPli-5"
+          color: "#9d6532"
+        - cuando: {clase: ["EPtc-17"]}
+          rotulo: "EPtc-17"
+          color: "#f6c447"
+        - cuando: {clase: ["EPtc-19"]}
+          rotulo: "EPtc-19"
+          color: "#da0000"
+        - cuando: {clase: ["L"]}
+          rotulo: "L"
+          color: "#389cce"
+        - cuando: {clase: ["MGtc-11"]}
+          rotulo: "MGtc-11"
+          color: "#a8fea5"
+        - cuando: {clase: ["MGtc-24"]}
+          rotulo: "MGtc-24"
+          color: "#519e5a"
+        - cuando: {clase: ["MIac-17"]}
+          rotulo: "MIac-17"
+          color: "#008100"
+        - cuando: {clase: ["MIac-2"]}
+          rotulo: "MIac-2"
+          color: "#026201"
+        - cuando: {clase: ["MIac-9"]}
+          rotulo: "MIac-9"
+          color: "#93ad30"
+        - cuando: {clase: ["MItc-42"]}
+          rotulo: "MItc-42"
+          color: "#3b6800"
+        - cuando: {clase: ["MItc-6"]}
+          rotulo: "MItc-6"
+          color: "#730081"
+        - cuando: {clase: ["MKac-4"]}
+          rotulo: "MKac-4"
+          color: "#7da698"
+        - cuando: {clase: ["MKai-1"]}
+          rotulo: "MKai-1"
+          color: "#00fea4"
+        - cuando: {clase: ["MKtc-15"]}
+          rotulo: "MKtc-15"
+          color: "#b5fe00"
+        - cuando: {clase: ["MKtc-17"]}
+          rotulo: "MKtc-17"
+          color: "#baa200"
+        - cuando: {clase: ["MKtc-9"]}
+          rotulo: "MKtc-9"
+          color: "#069600"
+        - cuando: {clase: ["MKud-2"]}
+          rotulo: "MKud-2"
+          color: "#dac900"
+        - cuando: {clase: ["MKud-25"]}
+          rotulo: "MKud-25"
+          color: "#fef7a6"
+        - cuando: {clase: ["MKud-27"]}
+          rotulo: "MKud-27"
+          color: "#fff480"
+        - cuando: {clase: ["MKud-4"]}
+          rotulo: "MKud-4"
+          color: "#00fe2e"
+        - cuando: {clase: ["MLtc-2"]}
+          rotulo: "MLtc-2"
+          color: "#a0ae5f"
+        - cuando: {clase: ["MMoi-1"]}
+          rotulo: "MMoi-1"
+          color: "#06b800"
+        - cuando: {clase: ["MNac-1"]}
+          rotulo: "MNac-1"
+          color: "#00cf00"
+        - cuando: {clase: ["MNac-2"]}
+          rotulo: "MNac-2"
+          color: "#6e80ae"
+        - cuando: {clase: ["MNai-10"]}
+          rotulo: "MNai-10"
+          color: "#ceea01"
+        - cuando: {clase: ["MNai-11"]}
+          rotulo: "MNai-11"
+          color: "#d3cfb2"
+        - cuando: {clase: ["MNai-3"]}
+          rotulo: "MNai-3"
+          color: "#c9b200"
+        - cuando: {clase: ["MNai-4"]}
+          rotulo: "MNai-4"
+          color: "#54733d"
+        - cuando: {clase: ["MNai-7"]}
+          rotulo: "MNai-7"
+          color: "#4b6001"
+        - cuando: {clase: ["MNen-1"]}
+          rotulo: "MNen-1"
+          color: "#d88340"
+        - cuando: {clase: ["MNen-14"]}
+          rotulo: "MNen-14"
+          color: "#03ba00"
+        - cuando: {clase: ["MNen-15"]}
+          rotulo: "MNen-15"
+          color: "#ffb901"
+        - cuando: {clase: ["MNen-19"]}
+          rotulo: "MNen-19"
+          color: "#d17f01"
+        - cuando: {clase: ["MNen-20"]}
+          rotulo: "MNen-20"
+          color: "#fdcd5e"
+        - cuando: {clase: ["MNen-48"]}
+          rotulo: "MNen-48"
+          color: "#055b00"
+        - cuando: {clase: ["MNen-59"]}
+          rotulo: "MNen-59"
+          color: "#06b800"
+        - cuando: {clase: ["MNpq-1"]}
+          rotulo: "MNpq-1"
+          color: "#4edcac"
+        - cuando: {clase: ["MNst-1"]}
+          rotulo: "MNst-1"
+          color: "#00baa9"
+        - cuando: {clase: ["MNtc-1"]}
+          rotulo: "MNtc-1"
+          color: "#069600"
+        - cuando: {clase: ["MNtc-10"]}
+          rotulo: "MNtc-10"
+          color: "#9bba81"
+        - cuando: {clase: ["MNtc-11"]}
+          rotulo: "MNtc-11"
+          color: "#01db00"
+        - cuando: {clase: ["MNtc-12"]}
+          rotulo: "MNtc-12"
+          color: "#810100"
+        - cuando: {clase: ["MNtc-14"]}
+          rotulo: "MNtc-14"
+          color: "#966600"
+        - cuando: {clase: ["MNtc-16"]}
+          rotulo: "MNtc-16"
+          color: "#008600"
+        - cuando: {clase: ["MNtc-20"]}
+          rotulo: "MNtc-20"
+          color: "#a08040"
+        - cuando: {clase: ["MNtc-22"]}
+          rotulo: "MNtc-22"
+          color: "#00815d"
+        - cuando: {clase: ["MNtc-24"]}
+          rotulo: "MNtc-24"
+          color: "#d4b48d"
+        - cuando: {clase: ["MNtc-31"]}
+          rotulo: "MNtc-31"
+          color: "#c9b594"
+        - cuando: {clase: ["MNtc-4"]}
+          rotulo: "MNtc-4"
+          color: "#99484e"
+        - cuando: {clase: ["MNtc-6"]}
+          rotulo: "MNtc-6"
+          color: "#ccac7b"
+        - cuando: {clase: ["MNto-3"]}
+          rotulo: "MNto-3"
+          color: "#9c6e00"
+        - cuando: {clase: ["MNud-1"]}
+          rotulo: "MNud-1"
+          color: "#4d3d00"
+        - cuando: {clase: ["MNud-18"]}
+          rotulo: "MNud-18"
+          color: "#b68a67"
+        - cuando: {clase: ["MOtc-14"]}
+          rotulo: "MOtc-14"
+          color: "#a06432"
+        - cuando: {clase: ["S"]}
+          rotulo: "S"
+          color: "#c9c3ff"
+        - {cuando: {}, rotulo: "", color: "#b9a79c"}
+
     # Cuencas hidricas y cursos de agua del NOA, tambien del INTA y tambien con SUS colores.
     # Dos avisos sobre estas dos:
     #   - La leyenda de cuencas lista SEIS macrocuencas de las dieciseis del SLD: las otras diez
@@ -1742,6 +1998,28 @@ colores:
         - cuando: {clase: ["Sin Aporte Significativo  - Sureste de Salta"]}
           rotulo: "Sin Aporte Significativo - Sureste de Salta"
           color: "#e554cd"
+        - {cuando: {}, rotulo: "", color: "#b9a79c"}
+    # Ordenamiento Territorial de Bosques Nativos (OTBN) de Santiago del Estero, actualizacion
+    # 2015. LOS TRES COLORES SON DEL MINISTERIO DE AMBIENTE DE LA NACION, leidos del SLD que
+    # publica su GeoServer (pipeline/capas_ambiente.py los imprime), no una paleta nuestra: son
+    # el rojo, el amarillo y el verde con que la Ley 26.331 se dibuja en todo el pais, que es
+    # justo como JC describio este mapa ("Zona roja... Amarilla... Verde", celda D214 de su
+    # Excel de mapas). Los rotulos son los nombres de las reglas de su estilo, literales.
+    #
+    # NO lleva `estilos_pais`: el OTBN publicado es el de Santiago del Estero y nada mas, igual
+    # que la aptitud de tierras y la zonificacion del INTA, asi que su capa no declara
+    # `archivo_pais` y con "Mostrar todo el pais" se sigue viendo dibujada sobre la provincia.
+    ambiente-otbn-bosques-nativos:
+      estilos:
+        - cuando: {clase: ["Categoría I: Alto valor de conservación"]}
+          rotulo: "Categoría I: Alto valor de conservación"
+          color: "#f10000"
+        - cuando: {clase: ["Categoría II: Mediano valor de conservación"]}
+          rotulo: "Categoría II: Mediano valor de conservación"
+          color: "#eff60b"
+        - cuando: {clase: ["Categoría III: Bajo valor de conservación"]}
+          rotulo: "Categoría III: Bajo valor de conservación"
+          color: "#33a02c"
         - {cuando: {}, rotulo: "", color: "#b9a79c"}
   sin_dato:
     hex: "#bdbdbd"

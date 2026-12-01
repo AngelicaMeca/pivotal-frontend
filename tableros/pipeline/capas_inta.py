@@ -33,7 +33,7 @@ Tres diferencias con las capas del IGN y del tendido, las tres por como viene el
      estas. Una capa de alcance nacional tendra que resolverlo antes de entrar.
 
 Uso:
-  python -m pipeline.capas_inta <carpeta de descargas> configs/dims/capas-inta       configs/dims/sde-departamentos.geojson
+  python -m pipeline.capas_inta <carpeta de descargas> configs/dims/capas-inta       configs/dims/sde-departamentos.geojson [<id de una sola capa>]
 """
 
 import json
@@ -64,6 +64,27 @@ CAPAS = (
     {"id": "inta-zonificacion-uso-suelo", "crudo": "zonificacion_usosuelo.json",
      "campo": "denominaci", "salida": "zonificacion-del-uso-del-suelo.geojson",
      "geometria": "poligonos", "recorte": False},
+    # Suelo de Santiago del Estero: la capa mas detallada del nodo02, 302 unidades
+    # cartograficas. Su SLD clasifica por `simbolo` -el codigo de la unidad, "MKtc-9"- con una
+    # regla y un color por unidad: son 81, y ESA es la leyenda del INTA, asi que es la que se
+    # publica. El codigo solo no le dice nada a nadie, por eso lo que explica cada mancha va en
+    # el CARTEL, armado con los campos que la propia capa trae (`detalle`). Agrupar las 81 en
+    # una leyenda mas corta -por capacidad de uso, por drenaje- seria inventarle una leyenda
+    # nuestra a un mapa del INTA: si JC la quiere agrupada, lo pide (backlog 129 y 145).
+    {"id": "inta-suelo-sde", "crudo": "suel_sgo.json", "campo": "simbolo",
+     "salida": "suelo-santiago-del-estero.geojson", "geometria": "poligonos", "recorte": False,
+     # Los campos del INTA que viajan al cartel, en este orden. Son CONSTANTES POR UNIDAD
+     # CARTOGRAFICA -medido el 30-nov-2026: ninguna de las 81 trae dos valores distintos en
+     # ninguno de estos cuatro campos- asi que describen la unidad y no un poligono suelto. Van
+     # con el texto de la fuente, sin traducir ni acentuar (el INTA escribe "Consociacion" y
+     # "Asociacion" sin tilde) y sin inventarle unidad al indice de productividad, que su
+     # catalogo no documenta. Un campo sin dato no se escribe.
+     # `posicion_1` entra por las dos unidades que NO son suelo: "S" son las salinas y "L" los
+     # lagos y lagunas, y sin ese campo su cartel decia solo "S · Capacidad de uso VIII". En
+     # las otras 79 es la posicion en el paisaje ("Explanada general.", "Bajos tendidos."), con
+     # el punto final que le pone el INTA.
+     "detalle": (("tipo", ""), ("subgrupo_1", ""), ("posicion_1", ""),
+                 ("c_uso_uc", "Capacidad de uso"), ("iprod_uc", "Índice de productividad"))},
     # Cursos de agua del NOA: lineas. Se recorta con la MISMA rutina que las capas del IGN y
     # el tendido electrico (`recortar_linea` contra el contorno disuelto de los departamentos),
     # asi que ningun tramo queda colgando afuera del mapa.
@@ -91,19 +112,9 @@ CAPAS = (
      "recorte": True, "minimo_ha": 1, "un_solo_rasgo": True},
 )
 
-# "Suelo Santiago del Estero" (geonode:suel_sgo) se baja y se transforma bien -302 poligonos,
-# 955 KB- pero NO se publica todavia, y es una pregunta para JC (backlog 129), no una
-# limitacion tecnica. Su SLD clasifica por `simbolo`, la unidad cartografica de suelos
-# ("MKtc", "AEtc"), y son 81 clases: eso no es una leyenda, es una tabla, y al costado del
-# mapa ocuparia mas que el mapa. La capa trae ademas drenaje, textura superficial, salinidad,
-# sodicidad y capacidad de uso, cualquiera de los cuales da una leyenda de 8 a 13 renglones
-# que se lee -pero clasificar por ahi seria inventarle una leyenda nuestra a un mapa del INTA,
-# que es justo lo que no hacemos. Decide JC: las 81 unidades como las publica el INTA, o
-# agrupada por una de esas variables.
-CAPAS_PENDIENTES = (
-    {"id": "inta-suelo-sde", "crudo": "suel_sgo.json", "campo": "simbolo",
-     "salida": "suelo-santiago-del-estero.geojson"},
-)
+# Lo que el INTA escribe en un campo de texto cuando no hay dato. Al cartel va como
+# ausencia: ni la palabra "None" ni un guion suelto.
+SIN_DATO = ("", "-", "--", "None", "none", "s/d", "S/D")
 
 SLD = "{http://www.opengis.net/sld}"
 OGC = "{http://www.opengis.net/ogc}"
@@ -604,8 +615,11 @@ def rasgos_de_area(capa, geo, borde, renombre=None):
                             "[capas-inta] %s: el vertice (%s, %s) cae fuera de la caja de la "
                             "provincia. Esta capa no es solo de Santiago del Estero y necesita "
                             "recorte antes de publicarse." % (capa["id"], x, y))
+        propiedades = {"clase": valor}
+        if capa.get("detalle"):
+            propiedades["detalle"] = detalle_del_rasgo(capa, rasgo, valor)
         rasgos.append({"type": "Feature",
-                       "properties": {"clase": valor},
+                       "properties": propiedades,
                        "geometry": {"type": "MultiPolygon", "coordinates": partes}})
     rasgos.sort(key=lambda r: (r["properties"]["clase"],
                                r["geometry"]["coordinates"][0][0][0]))
@@ -655,6 +669,24 @@ def rasgos_de_linea(capa, geo, borde, renombre=None):
                        "properties": {"clase": valor},
                        "geometry": {"type": "MultiLineString", "coordinates": tramos}})
     return rasgos, antes, despues
+
+
+def detalle_del_rasgo(capa, rasgo, clase):
+    """El texto del cartel de un poligono: su clase y los campos que la capa declare.
+
+    Se arma ACA y no en el sitio, como todo el contenido del sitio. Un campo sin dato no deja
+    un separador colgado: no se escribe. La prosa fija ("Unidad de suelo ...") no esta aca: va
+    en la plantilla del tooltip, en configs/dims/capas-inta.yaml.
+    """
+    propiedades = rasgo.get("properties") or {}
+    partes = []
+    for campo, rotulo in capa["detalle"]:
+        valor = propiedades.get(campo)
+        valor = "" if valor is None else str(valor).strip()
+        if valor in SIN_DATO:
+            continue
+        partes.append(("%s %s" % (rotulo, valor)).strip())
+    return " · ".join([clase] + partes)
 
 
 def clase_del_rasgo(capa, rasgo, renombre=None):
@@ -748,11 +780,17 @@ def el_borde(ruta_departamentos):
             "contorno": Contorno(anillos[0])}
 
 
-def main(entrada, salida, ruta_departamentos):
+def main(entrada, salida, ruta_departamentos, solo=None):
+    # `solo` existe para cuando entra UNA capa nueva: las otras cinco ya estan commiteadas y
+    # volver a bajarlas (la cobertura del suelo nacional son cientos de MB) no agrega nada.
+    capas = CAPAS if solo is None else tuple(c for c in CAPAS if c["id"] == solo)
+    if not capas:
+        raise SystemExit("[capas-inta] no hay ninguna capa con id %r. Son: %s"
+                         % (solo, ", ".join(c["id"] for c in CAPAS)))
     os.makedirs(salida, exist_ok=True)
     borde = el_borde(ruta_departamentos)
     bloques = []
-    for capa in CAPAS:
+    for capa in capas:
         clases, usadas = una_capa(entrada, salida, capa, borde)
         linea = capa["geometria"] == "lineas"
         if capa["campo"] is None:
@@ -794,6 +832,7 @@ def main(entrada, salida, ruta_departamentos):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
-        sys.exit("\n".join(__doc__.strip().splitlines()[-2:]))
-    main(sys.argv[1], sys.argv[2], sys.argv[3])
+    if len(sys.argv) not in (4, 5):
+        sys.exit("\n".join(__doc__.strip().splitlines()[-3:]))
+    main(sys.argv[1], sys.argv[2], sys.argv[3],
+         sys.argv[4] if len(sys.argv) == 5 else None)

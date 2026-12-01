@@ -16,16 +16,17 @@
 # "Descargar" autorizo expresamente la via de la descarga, que es la que se usa aca.
 #
 # QUE SE ENCONTRO, MEDIDO EL 18-NOV-2026. Las 8 tarjetas del INTA estan repartidas en DOS
-# nodos distintos, y eso es lo que habia hecho pensar que algunas no existian. SEIS ESTAN
-# PUBLICADAS ACA; las dos que no, no son una limitacion tecnica nuestra: una espera que JC
-# decida su leyenda y la otra el INTA no la publica en su servicio.
+# nodos distintos, y eso es lo que habia hecho pensar que algunas no existian. SIETE ESTAN
+# PUBLICADAS ACA -el suelo de Santiago del Estero entro el 30-nov-2026- y la octava, el OTBN,
+# se publica igual: no desde el INTA, que no la sirve, sino desde el Ministerio de Ambiente
+# (configs/dims/capas-ambiente.yaml). Ninguna de las ocho quedo afuera.
 #
 #   | Tarjeta de JC                            | Donde esta                      | Estado          |
 #   |------------------------------------------|---------------------------------|-----------------|
 #   | Aptitud de Tierras                       | nodo02, geonode:usoaptitshp     | PUBLICADA aqui  |
 #   | Zonificacion del Uso del Suelo           | nodo02, geonode:zonificacion_usosuelo | PUBLICADA aqui |
-#   | Suelo Santiago del Estero                | nodo02, geonode:suel_sgo        | baja bien, leyenda a decidir (backlog 129) |
-#   | Ordenamiento Territorial Bosques Nativos | nodo02: en el catalogo, NO en el WFS | no se puede bajar |
+#   | Suelo Santiago del Estero                | nodo02, geonode:suel_sgo        | PUBLICADA aqui (30-nov) |
+#   | Ordenamiento Territorial Bosques Nativos | nodo02: en el catalogo, NO en el WFS | PUBLICADA, pero del Ministerio de Ambiente (capas-ambiente.yaml) |
 #   | Cuencas hidricas del NOA                 | geo-backend, geonode:cuencas_noa_ll | PUBLICADA aqui  |
 #   | Cursos de Agua NOA                       | geo-backend, geonode:cursosdeagua | PUBLICADA aqui  |
 #   | Cobertura del suelo 2006-2007 (LCCS-FAO) | geo-backend, geonode:lccs_n3_2007 | PUBLICADA aqui  |
@@ -45,6 +46,8 @@ carpeta: capas-inta
 fuente:
   organismo: Instituto Nacional de Tecnología Agropecuaria (INTA)
   descargado: 2026-11-18
+  # El suelo de Santiago del Estero se bajo despues, el dia que se publico.
+  descargado_suelo_sde: 2026-11-30
   proyeccion_declarada: EPSG:4326
   # DOS NODOS, por lo que explica la tabla de arriba. El de cada capa esta anotado en
   # descargas_crudas. Los dos son GeoServer y los dos comandos son el mismo salvo el host.
@@ -77,6 +80,10 @@ descargas_crudas:
   usoaptitshp.sld: [geonode:usoaptitshp, 9621]
   zonificacion_usosuelo.json: [geonode:zonificacion_usosuelo, 412509]
   zonificacion_usosuelo.sld: [geonode:zonificacion_usosuelo, 11052]
+  # Suelo de Santiago del Estero, del mismo nodo02. Bajada el 30-nov-2026 con el comando de
+  # arriba. Su SLD es el mas grande de las ocho capas: 81 reglas, una por unidad cartografica.
+  suel_sgo.json: [geonode:suel_sgo, 3169779]
+  suel_sgo.sld: [geonode:suel_sgo, 66233]
   # Del otro nodo (geo-backend). Son de TODO el noroeste, asi que se recortan a la provincia.
   cuencas_noa_ll.json: [geonode:cuencas_noa_ll, 3647450]
   cuencas_noa_ll.sld: [geonode:cuencas_noa_ll, 16842]
@@ -108,8 +115,9 @@ transformacion:
     nuestra: es el mismo criterio que las 18 clases del Mapa Nacional de Cultivos, que salieron
     del .qml del INTA. Un poligono con un valor que el SLD no declara CORTA la corrida.
   simplificacion: >
-    Douglas-Peucker con tolerancia 0,0005 grados (~55 m). Saca el 25% de los vertices de las
-    dos capas de suelo, el 75% de cuencas y el 91% de los cursos de agua (en estas dos ultimas
+    Douglas-Peucker con tolerancia 0,0005 grados (~55 m). Saca el 25% de los vertices de la
+    aptitud y la zonificacion, el 57% de las 302 unidades de suelo -que vienen con mas detalle
+    que las otras dos del nodo02-, el 75% de cuencas y el 91% de los cursos de agua (en estas dos ultimas
     la mayor parte de lo que se va no es simplificacion sino recorte: son capas de todo el
     noroeste). La cobertura del suelo lleva su PROPIA tolerancia, 0,002 grados (~222 m), y es
     una decision medida: recortada a la provincia quedan 1.331 poligonos, y el archivo pesa
@@ -151,6 +159,10 @@ salidas:
   cursos-de-agua.geojson: >
     3 rasgos (uno por tipo) con 201 tramos, 16.461 vertices, 359.374 bytes. Un rasgo por tipo y
     no uno por tramo, igual que el tendido electrico publica un rasgo por nivel de tension.
+  suelo-santiago-del-estero.geojson: >
+    302 rasgos (90 huecos), 42.464 vertices de 99.616, 81 unidades cartograficas -las 81 que
+    declara el SLD del INTA, ninguna de mas ni de menos-, 996.292 bytes. Un rasgo por poligono
+    y no uno por unidad, a proposito: el cartel de cada mancha describe SU unidad.
   cobertura-del-suelo-2006-2007.geojson: >
     1.274 rasgos, 71.202 vertices de 4.361.800, 16 clases de las 41 del SLD, 1.726.895 bytes.
   areas-deforestadas-2008-2017.geojson: >
@@ -242,10 +254,37 @@ advertencias_para_jc:
     dibuja el propio INTA. El campo `descapt` de la misma capa trae los mismos textos con la
     codificacion de caracteres rota en la fuente ("AgrMcola", "Ganader agrdcola"): no se usa.
   - >
-    "Suelo Santiago del Estero" se baja bien (302 poligonos) pero su leyenda oficial son 81
-    UNIDADES CARTOGRAFICAS ("MKtc", "AEtc"), que al costado del mapa ocuparian mas que el mapa.
-    La capa trae ademas drenaje, textura, salinidad, sodicidad y capacidad de uso, cualquiera
-    de los cuales da una leyenda de 8 a 13 renglones que se lee. Decide JC (backlog 129).
+    "SUELO DE SANTIAGO DEL ESTERO" SE PUBLICA CON LAS 81 UNIDADES CARTOGRAFICAS DEL INTA, que
+    es su leyenda oficial: 79 unidades de suelo con su codigo ("MKtc-9", "AEtc-25") y dos que no
+    son suelo, "S" las salinas y "L" los lagos y lagunas. Son muchas y es a proposito: agruparlas
+    en ocho o doce renglones -por capacidad de uso, por drenaje, por textura, que la capa
+    tambien trae- seria inventarle una leyenda nuestra a un mapa suyo. Para que se lea igual, la
+    tarjeta de Referencias scrollea sola y el CARTEL de cada mancha dice que es esa unidad:
+    tipo, subgrupo de suelo, posicion en el paisaje, capacidad de uso e indice de
+    productividad, los cinco campos tal como los trae la capa. Si la quiere agrupada, lo pide:
+    backlog 145.
+  - >
+    EL CODIGO DE UNA UNIDAD NO SE TRADUCE EN LA LEYENDA, porque el INTA no publica su nombre
+    largo: su SLD trae la regla, el codigo y el color, y ningun titulo. Lo que explica cada
+    unidad esta en el cartel, con los campos de la capa. Si hace falta la tabla completa de las
+    81 unidades al pie del mapa, se arma con esos mismos campos y sin pedirle nada al INTA.
+  - >
+    EL INDICE DE PRODUCTIVIDAD DEL SUELO VA SIN ESCALA DECLARADA. La capa lo trae por unidad
+    (`iprod_uc`: de 3 a 82 en la provincia, 50 valores distintos) y el catalogo del INTA no dice
+    contra que se mide ni como se calcula. Se publica el numero de la fuente, con su nombre y
+    sin interpretarlo, igual que el nivel de tension del tendido electrico.
+  - >
+    EL CARTEL DEL MAPA DE SUELOS MUESTRA LAS ERRATAS DE LA FUENTE, y se ven: "Vias de
+    escurrimeiento.", "Explanandas.", "Baja capacidad retension humedad". Son del dato del
+    INTA y se publican tal cual, porque no se corrige en silencio el dato de nadie -es la misma
+    regla con la que la columna rota de promedio en hectareas de los recursos forrajeros entro
+    con su nota-. Si JC prefiere que se corrijan, se declara la correccion con su motivo, como
+    cualquier otra, y queda a la vista en el config.
+  - >
+    EL MAPA DE SUELOS NO TIENE FECHA EN EL CATALOGO, como las otras dos del nodo02. La
+    atribucion que quedo registrada el 18-nov-2026 lo nombra como "Mapa de suelos de Santiago
+    del Estero (Angueira C., 2007)". Es una carta de suelos: no envejece como un mapa de
+    cobertura, pero la fecha del relevamiento no la declara la fuente.
   - >
     LAS CUENCAS DEL INTA NO CUBREN TODA LA PROVINCIA: el 4% de la superficie provincial no
     pertenece a ninguna macrocuenca en el dato del organismo (medido, ver
@@ -326,6 +365,23 @@ publicacion:
       tooltip: "{clase}"
       clases_al_prender: true
       fuente: "INTA - Zonificación del Uso del Suelo"
+    inta-suelo-sde:
+      archivo: suelo-santiago-del-estero.geojson
+      # Sin `archivo_pais`: el INTA la publica solo para Santiago del Estero, igual que la
+      # aptitud y la zonificacion. Con "Mostrar todo el pais" se sigue viendo sobre la
+      # provincia y nada alrededor, porque es todo lo que hay publicado.
+      etiqueta: "Suelo de Santiago del Estero (INTA)"
+      geometria: poligonos
+      # EL CARTEL ES LO QUE HACE LEIBLE ESTA CAPA. La leyenda del INTA son codigos de unidad
+      # cartografica ("MKtc-9"), que solos no dicen nada; el texto lo compone el pipeline con
+      # cinco campos de la propia capa (pipeline/capas_inta.py, `detalle`) y queda, por ejemplo:
+      # "Unidad de suelo MKtc-9 · Asociacion · Argiustoles tipicos · Explanada general. ·
+      # Capacidad de uso III c · Índice de productividad 66".
+      tooltip: "Unidad de suelo {detalle}"
+      clases_al_prender: true
+      # 996 KB: se baja recien cuando alguien prende la capa, nunca al abrir la pagina.
+      grande: true
+      fuente: "INTA - Mapa de suelos de Santiago del Estero (Angueira C., 2007)"
     inta-cuencas:
       archivo: cuencas-hidricas.geojson
       # "Mostrar todo el país": la capa entera, sin el recorte provincial (ver el bloque

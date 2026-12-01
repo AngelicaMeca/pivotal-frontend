@@ -488,10 +488,11 @@ secciones:
     # 27-nov-2026 (JC, backlog 143): las capas del INTA pasan a ser UN MAPA POR CAPA y la bajada
     # ya no las describe (sin interpretacion nuestra, doctrina-jc.md seccion 12): las nombra con
     # las cuenta y dice de donde salen. La CONAE salio de la portada el 20-nov-2026.
-    bajada_corta: "Seis capas del INTA, cada una en su propio mapa, y los mapas departamentales del INDEC."
+    bajada_corta: "Siete capas del INTA y el ordenamiento de bosques nativos, cada uno en su propio mapa, y los mapas departamentales del INDEC."
     bajada: >
-      Seis capas del INTA, descargadas de sus geoservicios y dibujadas dentro del sitio, cada
-      una en su propio mapa y tal como la publica el organismo, y el acceso a los mapas
+      Siete capas del INTA y el Ordenamiento Territorial de Bosques Nativos del Ministerio
+      de Ambiente de la Nación, descargados de sus geoservicios y dibujados dentro del sitio,
+      cada uno en su propio mapa y tal como lo publica el organismo, y el acceso a los mapas
       departamentales del INDEC.
     sin_pestanias: true
     # El Mapa Nacional de Cultivos YA NO esta aca: JC, 18-nov-2026, "El de cultivos VA EN
@@ -499,8 +500,7 @@ secciones:
     # SIN `menu_paginas` desde el 27-nov-2026 (JC, comentario en Asana: "PONGAMOS TODOS O
     # SIMPLEMENTE EL MENU 'MAPAS' y que lleve a la pagina de inicio"; se eligio lo segundo):
     # "Mapas" no despliega subitems y lleva a la portada, que tiene las tarjetas de los seis
-    # mapas del INTA.
-    vistas_sueltas: []
+    # mapas del INTA.    vistas_sueltas: []
     grupos: []
 
   # ---------------------------------------------------------------------------

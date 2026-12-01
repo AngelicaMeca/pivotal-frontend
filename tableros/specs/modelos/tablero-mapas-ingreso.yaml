@@ -82,18 +82,20 @@ paneles:
   # nada, por ende, no se porque se hizo en este caso. La idea era BAJAR LAS CAPAS Y PONER
   # NUESTRO PROPIO VISOR, SI NO SE PUEDE, ELIMINAMOS TODO."
   #
-  # SEIS de las ocho ya estan adentro, en dos paginas nuestras, con las capas bajadas por el
-  # WFS del INTA y dibujadas en nuestro mapa con la leyenda del propio INTA:
-  #   - "Suelos y uso del suelo" (tablero-mapas-suelos.yaml): aptitud de tierras, zonificacion
-  #     del uso del suelo, cobertura del suelo 2006-2007 y areas ganaderas deforestadas.
+  # LAS OCHO ESTAN ADENTRO desde el 30-nov-2026, en tres paginas nuestras, con las capas
+  # bajadas por WFS y dibujadas en nuestro mapa con la leyenda del propio organismo:
+  #   - "Suelos y uso del suelo" (tablero-mapas-suelos.yaml): aptitud de tierras, SUELO DE
+  #     SANTIAGO DEL ESTERO, zonificacion del uso del suelo, cobertura del suelo 2006-2007 y
+  #     areas ganaderas deforestadas.
   #   - "Cuencas y cursos de agua" (tablero-mapas-agua.yaml): cuencas hidricas y cursos de agua.
+  #   - "Bosques nativos" (tablero-mapas-bosques.yaml): el OTBN.
   #
-  # De las DOS que faltan, ninguna es un problema tecnico nuestro: "Suelo Santiago del Estero"
-  # se baja y se transforma bien pero espera que JC decida su leyenda (son 81 unidades
-  # cartograficas), y el "Ordenamiento Territorial de Bosques Nativos" el INTA NO lo publica en
-  # su servicio, asi que no hay de donde bajarlo. Ninguna de las dos queda como link externo,
-  # que es justo lo que JC pidio sacar. Todo medido y escrito en configs/dims/capas-inta.yaml y
-  # preguntado en el backlog 129.
+  # Las dos ultimas entraron despues que las otras seis y cada una por su camino. El SUELO DE
+  # SANTIAGO DEL ESTERO estaba esperando una decision sobre su leyenda -son 81 unidades
+  # cartograficas- y se publico con las 81, tal como las publica el INTA; agruparlas en menos
+  # renglones es decision de JC (backlog 143). El OTBN el INTA no lo sirve, y lo publica el
+  # MINISTERIO DE AMBIENTE: de ahi se bajo (configs/dims/capas-ambiente.yaml). Ninguna de las
+  # ocho quedo como link externo, que es lo que JC pidio sacar.
   #
   # Las tarjetas del INDEC y de la CONAE se quedan: esas NO son links externos, abren el visor
   # del organismo EMBEBIDO adentro del sitio, que es el propio piso que puso JC en el mismo
@@ -125,7 +127,7 @@ paneles:
   #    las tarjetas ya no llevan `detalle`; quedan organismo, titulo y miniatura.
   accesos-propios:
     titulo: "INTA · Capas descargadas de sus geoservicios"
-    subtitulo: "Capas del INTA descargadas y dibujadas dentro del sitio, cada una en su propio mapa"
+    subtitulo: "Siete capas del INTA descargadas y dibujadas dentro del sitio, cada una en su propio mapa"
     pie: "Fuente: INTA - Instituto Nacional de Tecnología Agropecuaria · IGN - Límites departamentales"
     tarjetas:
       - organismo: "INTA"
@@ -133,6 +135,13 @@ paneles:
         destino: tablero-mapas-inta-aptitud-tierras
         miniatura: imagen
         imagen: mapas/ingreso/aptitud-de-tierras.png
+      # El suelo de Santiago del Estero entro el 30-nov-2026, ya con la regla del 27 puesta:
+      # su propio mapa, su titulo del catalogo del INTA y la miniatura que JC capturo.
+      - organismo: "INTA"
+        titulo: "Suelo Santiago del Estero"
+        destino: tablero-mapas-inta-suelo-sde
+        miniatura: imagen
+        imagen: mapas/ingreso/suelo-santiago-del-estero.png
       - organismo: "INTA"
         titulo: "Zonificación del Uso del Suelo"
         destino: tablero-mapas-inta-zonificacion-uso-suelo
@@ -158,6 +167,22 @@ paneles:
         destino: tablero-mapas-inta-cursos-de-agua
         miniatura: imagen
         imagen: mapas/ingreso/cursos-de-agua-noa.png
+
+  # ORDENAMIENTO TERRITORIAL DE BOSQUES NATIVOS (30-nov-2026). Grupo propio y no junto a las
+  # del INTA: el INTA lo tiene en su catalogo (dataset 11) pero NO lo publica en su servicio,
+  # asi que la capa se bajo del geoservicio del Ministerio de Ambiente de la Nacion, con dato
+  # de la Direccion General de Bosques de la Provincia. El titulo del grupo nombra al
+  # organismo del que se descargo, igual que el del INTA y el del INDEC.
+  accesos-ambiente:
+    titulo: "Ministerio de Ambiente de la Nación · Capa descargada de su geoservicio"
+    subtitulo: "Descargada y dibujada dentro del sitio, en su propio mapa"
+    pie: "Fuente: Ministerio de Ambiente de la Nación, con dato de la Dirección General de Bosques de la Provincia de Santiago del Estero (2015) · IGN - Límites departamentales"
+    tarjetas:
+      - organismo: "Ministerio de Ambiente"
+        titulo: "Ordenamiento Territorial de Bosques Nativos (actualización 2015)"
+        destino: tablero-mapas-bosques
+        miniatura: imagen
+        imagen: mapas/ingreso/ordenamiento-bosques-nativos.png
 
   accesos-indec:
     # El titulo es el que JC escribe sobre ese grupo en el Excel (celda G217).
@@ -189,10 +214,13 @@ paneles:
         externo: "https://portalgeoestadistico.indec.gob.ar/?indicator_id=96&members=108"
         miniatura: imagen
         imagen: mapas/ingreso/densidad-de-poblacion.png
-  # Las seis tarjetas del INTA arriba y las tres del INDEC abajo (27-nov-2026; antes eran tres
-  # de lo nuestro -suelos, agua y parajes- y, hasta el 20-nov, una banda de la CONAE).
+  # Las siete tarjetas del INTA arriba, el ordenamiento de bosques nativos del Ministerio de
+  # Ambiente en el medio y las tres del INDEC abajo (30-nov-2026; el 27-nov eran seis del INTA
+  # y tres del INDEC, antes tres de lo nuestro -suelos, agua y parajes- y, hasta el 20-nov,
+  # una banda de la CONAE).
   orden:
     - {id: accesos-propios, ancho: 12, columna: izq}
+    - {id: accesos-ambiente, ancho: 12, columna: izq, nueva_banda: true}
     - {id: accesos-indec, ancho: 12, columna: izq, nueva_banda: true}
 
 filtros: []
